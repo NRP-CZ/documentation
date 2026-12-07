@@ -6,6 +6,7 @@
     "catch-all-repository-record-creation",
     "catch-all-record-life-cycle",
     "guide-for-communities",
-    "repository-api"
+    "repository-api",
+    "release-history"
   ]
 }
