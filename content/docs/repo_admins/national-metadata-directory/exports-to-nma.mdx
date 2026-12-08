@@ -10,8 +10,8 @@ There are several use cases.
 For repositories in the NRP based on standard implementations:
   - The repository publishes an OAI-PMH endpoint that must have a ccmm-xml metadataPrefix.
     This functionality is ready in standard repositories with supported metadata schemas.
-  - Repository administrator must notify the NMA administrator to set up metadata harvests as described below.
-  - Repository administrator gets access to a community in NMA to be able to control the
+  - Repository administrator must notify the NMD administrator to set up metadata harvests as described below.
+  - Repository administrator gets access to a community in NMD to be able to control the
     harvests and see their status.
  
 For repositories in the NRP based on alternative implementations that can not export ccmm-xml natively:
@@ -19,16 +19,16 @@ For repositories in the NRP based on alternative implementations that can not ex
     provide as complete metadata as feasible.
   - Repository administrator will create and publish a XSLT transformation
     capable of transforming XML from the given metadata prefix to the ccmm-xml as required
-    by NMA. The XSLT transformation must be publicly available on a stable HTTPS URL under the control of the repository being harvested.
+    by NMD. The XSLT transformation must be publicly available on a stable HTTPS URL under the control of the repository being harvested.
   - [Transformations between CCMM versions (CCMM 1.1 and CCMM 2.0)](https://github.com/techlib/CCMM-utils/tree/main/version-transformation) are provided and supported by NTK, not the repository. 
     However, the transformations are both lossy so they should be used only in the meantime until the newer version is fully supported.
     In case of questions or feedback regarding the XSLT transformations, contact metadata@techlib.cz.
 
 See the [National Metadata Directory Roadmap](../../end_users/national-metadata-directory/roadmap) for more details regarding supported CCMM versions and other planned features.
 
-## Steps for Adding a Repository to be Harvested by the NMA
+## Steps for Adding a Repository to be Harvested by the NMD
 
-1. The administrator of the candidate repository contacts the NMA team via email [support@eosc.cz](mailto:support@eosc.cz).
+1. The administrator of the candidate repository contacts the NMD team via email [support@eosc.cz](mailto:support@eosc.cz).
    
 2. They provide:
    - OAI endpoint
@@ -37,9 +37,8 @@ See the [National Metadata Directory Roadmap](../../end_users/national-metadata-
    - Optional HTTPS URL of the XSLT transformation (stored either within the repository or on an external server, e.g., GitHub)
    - To which email address notifications regarding harvests should be sent.
 
-3. The NMA team will:
-   - Spin up a test NMA repository
-   - Set up the harvest
+3. The NMD team will:
+   - Set up the harvest on the test instance at `test2.nma.du.cesnet.cz`
    - Assign the administrator of the candidate repository (or any other appointed person) as a harvest manager
    - Start the harvest
 
@@ -47,13 +46,13 @@ See the [National Metadata Directory Roadmap](../../end_users/national-metadata-
    - Monitor progress and errors via the web-based UI
    - Make changes to their export code or XSLT transformation if systemic errors occur
    - Restart the harvest to test changes  
-     *(The NMA team provides support via the email channel if needed.)*
+     *(The NMD team provides support via the email channel if needed.)*
 
 5. When testing is complete, the repository administrator:
-   - Notifies the NMA team that the harvest is ready for production (via the support email channel)
+   - Notifies the NMD team that the harvest is ready for production (via the support email channel)
    - Includes contact details for production harvest managers in the email
 
-6. The NMA team will:
+6. The NMD team will:
    - Copy settings to the production server
    - Add production harvest managers
    - Start the production harvest
@@ -63,3 +62,31 @@ See the [National Metadata Directory Roadmap](../../end_users/national-metadata-
    - A notification email
    - Basic harvest statistics
 
+## Testing a Harvest
+
+Test harvests must always target the test instance at
+`test2.nma.du.cesnet.cz`, never the production
+instance at [nma.eosc.cz](https://nma.eosc.cz). Nothing is propagated from the
+test instance to any other service, so experimental harvests there have no
+downstream consequences.
+
+## Record Deletion and Reharvesting
+
+The NMD removes a record only when the harvested OAI-PMH endpoint reports it as
+deleted, that is, when the record header carries `status="deleted"`. A record
+that merely stops appearing in the harvest is not removed.
+
+This matters when experimenting with the granularity of harvested records. If
+you change how elementary records are aggregated and do not report the
+previously harvested records as deleted, both the old and the new records remain
+in the NMD and the result is inconsistent.
+
+Reharvesting does not delete and recreate records. It asks the repository for
+all records again and updates the existing ones in the NMD. A record that is no
+longer returned by the repository therefore stays in the NMD until it is
+reported as deleted.
+
+## Downstream Aggregators
+
+Metadata harvested by the NMD is passed on to OpenAIRE. No other aggregator is
+currently served.
