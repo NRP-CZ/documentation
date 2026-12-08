@@ -1,0 +1,135 @@
+---
+title: Release History
+---
+
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+import { ImageZoom, Lightbox } from 'fumadocs-ui/components/image-zoom';
+
+Last updated: Dec 7, 2026
+
+This page lists user-visible changes in the Data Catch-all Repository, newest
+first. Only releases deployed to production are listed; other releases are
+deployed to testing environments only.
+
+## 14.5.0 — December 1, 2026
+
+- Sign-in through CESiD
+- New metadata export formats and ARK persistent identifiers
+- RO-Crate import and CCMM 2.0 in OAI-PMH
+- Improved record statistics and date entry
+
+<Accordions type="single">
+  <Accordion title="Read the full release notes for 14.5.0" id="release-notes-14-5-0">
+
+### Sign-in through CESiD
+
+The sign-in page now offers a single **Sign in with CESiD** button. CESiD
+replaces the former e-INFRA AAI sign-in. It is a new technical solution under a
+new name for the same service — the sign-in gateway operated by the CESNET
+association. Your account and your records in the repository are unchanged.
+
+Signing in through CESiD takes three steps:
+
+1. Find your institution, or choose another sign-in method (MyAccessId,
+   eDoklady, eINFRA password, Bank iD, MojeID, or a social network).
+2. Sign in at your institution.
+3. Confirm that the application **Datovy catch-all repozitar PROD** may obtain
+   your basic data from CESiD (`openid`, `profile`, `eduperson_entitlement`,
+   `email`) by selecting **ALLOW**.
+
+Click a screenshot to enlarge it.
+
+<Lightbox>
+  <div className="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <ImageZoom
+      src="/img/nrp/catch-all-data-repository/cesid-find-institution.png"
+      alt="CESiD institution search and alternative sign-in methods"
+      width={831}
+      height={1145}
+      className="w-full rounded-lg border"
+    />
+    <ImageZoom
+      src="/img/nrp/catch-all-data-repository/cesid-consent.png"
+      alt="CESiD consent screen listing the requested data and the ALLOW button"
+      width={982}
+      height={813}
+      className="w-full rounded-lg border"
+    />
+  </div>
+</Lightbox>
+
+Select **Remember this choice** to have CESiD remember your institution, so
+that you are not asked to select it again on your next sign-in.
+
+### New features
+
+- **Upload a dataset.** The top bar now has an **Upload dataset** button; the
+  plain **+** icon that used to be there is gone.
+- **Metadata export.** The **Export** box in the record detail now offers
+  CCMM 2.0 XML, RO-Crate, RO-Crate (ZIP with files), RO-Crate (BagIt) and
+  README, bringing the total to 22 formats. Format names are currently in
+  English only.
+- **ARK persistent identifiers.** Newly published records receive an ARK
+  persistent identifier in addition to the DOI (for example
+  `ark:/30788/d1…`). The record detail has a new **ARK** box linking to the
+  persistent identifiers of the record, of each of its metadata exports, and of
+  each of its files. Records published earlier keep their DOI only.
+- **Search engine discoverability.** The repository publishes a sitemap of its
+  records, so your data is easier to find through search engines such as
+  Google.
+
+### Improvements
+
+- **Record statistics** (views, downloads, data volume) have moved to the
+  right-hand column above **Technical metadata**, instead of the bottom of the
+  page.
+- **Download statistics** no longer count a file being opened in the preview;
+  only actual downloads are counted.
+- **Date entry.** Publication dates and date ranges can now be entered only by
+  picking them in the calendar; they can no longer be typed.
+
+### For advanced users
+
+**OAI-PMH.** The endpoint at <https://datarepo.eosc.cz/oai2d> offered metadata
+in Dublin Core (`oai_dc`), DataCite (`datacite`), MARCXML (`marcxml`) and
+CCMM 1.1 (`ccmm`). CCMM 2.0 is now available as well, under the `ccmm-2`
+prefix.
+
+```bash
+# list the available metadata formats
+curl "https://datarepo.eosc.cz/oai2d?verb=ListMetadataFormats"
+
+# the first 50 records in CCMM 2.0
+curl "https://datarepo.eosc.cz/oai2d?verb=ListRecords&metadataPrefix=ccmm-2"
+```
+
+**RO-Crate import.** A draft record can now be created by importing an
+RO-Crate package through the REST API
+(`POST /api/datasets/import/rocrate`). Treat this as a proof of concept for
+now. The archive is sent as the request body with the `application/zip` content
+type; the resulting record is an unpublished draft that must be reviewed and
+published.
+
+```bash
+curl -X POST "https://datarepo.eosc.cz/api/datasets/import/rocrate" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/zip" \
+  --data-binary @package.zip
+```
+
+The API is described in [Repository API](repository-api); the package format
+is described by [RO-Crate](https://www.researchobject.org/ro-crate/),
+the BagIt variant by [RFC 8493](https://datatracker.ietf.org/doc/html/rfc8493)
+and the CCMM model by [ccmm.cz](https://www.ccmm.cz/). ARK identifiers are
+explained at [arks.org](https://arks.org/).
+
+### Support
+
+Questions and problems go to the
+[NRP Service Desk](../end-user-support/end-user-support)
+(support@eosc.cz, +420 234 680 222, available 24/7).
+
+[Full changelog 14.2.6 → 14.5.0](https://github.com/NRP-CZ/datarepo/compare/deployment/14.2.6...deployment/14.5.0)
+
+  </Accordion>
+</Accordions>
