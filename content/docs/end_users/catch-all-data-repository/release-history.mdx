@@ -5,13 +5,13 @@ title: Release History
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { ImageZoom, Lightbox } from 'fumadocs-ui/components/image-zoom';
 
-Last updated: Dec 7, 2026
+Last updated: Dec 9, 2026
 
 This page lists user-visible changes in the Data Catch-all Repository, newest
 first. Only releases deployed to production are listed; other releases are
 deployed to testing environments only.
 
-## 14.5.0 — December 1, 2026
+## December 1, 2026 (14.5.0)
 
 - Sign-in through CESiD
 - New metadata export formats and ARK persistent identifiers
@@ -71,7 +71,7 @@ that you are not asked to select it again on your next sign-in.
   English only.
 - **ARK persistent identifiers.** Newly published records receive an ARK
   persistent identifier in addition to the DOI (for example
-  `ark:/30788/d1…`). The record detail has a new **ARK** box linking to the
+  `ark:30788/d1…`). The record detail has a new **ARK** box linking to the
   persistent identifiers of the record, of each of its metadata exports, and of
   each of its files. Records published earlier keep their DOI only.
 - **Search engine discoverability.** The repository publishes a sitemap of its
@@ -90,7 +90,7 @@ that you are not asked to select it again on your next sign-in.
 
 ### For advanced users
 
-**OAI-PMH.** The endpoint at [https://datarepo.eosc.cz/oai2d](https://datarepo.eosc.cz/oai2d ) offered metadata
+**OAI-PMH.** The endpoint at [https://datarepo.eosc.cz/oai2d](https://datarepo.eosc.cz/oai2d) offered metadata
 in Dublin Core (`oai_dc`), DataCite (`datacite`), MARCXML (`marcxml`) and
 CCMM 1.1 (`ccmm`). CCMM 2.0 is now available as well, under the `ccmm-2`
 prefix.
@@ -123,13 +123,121 @@ the BagIt variant by [RFC 8493](https://datatracker.ietf.org/doc/html/rfc8493)
 and the CCMM model by [ccmm.cz](https://www.ccmm.cz/). ARK identifiers are
 explained at [arks.org](https://arks.org/).
 
-### Support
-
-Questions and problems go to the
-[NRP Service Desk](../end-user-support/end-user-support)
-(support@eosc.cz, +420 234 680 222, available 24/7).
-
 [Full changelog 14.2.6 → 14.5.0](https://github.com/NRP-CZ/datarepo/compare/deployment/14.2.6...deployment/14.5.0)
 
   </Accordion>
 </Accordions>
+
+## October 2026 (14.2.6)
+
+- Getting write access directly in the repository
+- Geographic locations with a map
+- Easier searching and new filters
+- Clearer rules for files and DOIs
+
+<Accordions type="single">
+  <Accordion title="Read the full release notes for 14.2.6" id="release-notes-14-2-6">
+
+### Getting write access
+
+Write access used to be requested outside the repository, as membership in the
+**Submitters** group of the **VO_repo_datarepo_prod** virtual organisation in
+e-INFRA. It is now requested directly in the repository on the new
+[Get access](https://datarepo.eosc.cz/get-access) page, which offers two paths:
+
+- **through a community** (recommended) — find a community and request
+  membership;
+- **as an individual depositor** — fill in a short form describing your
+  intended use; the application is reviewed manually.
+
+**Employees and students of institutions eligible for e-INFRA CZ services no
+longer need to apply: they get write access automatically when they sign in.**
+Signed-in users without write access are directed to the Get access page by
+the **Want to deposit your data?** card on the front page.
+
+See [Getting Access](catch-all-getting-started) for details.
+
+### New features
+
+- **Geographic locations.** The deposit form has a new **Geolocations** step.
+  You can search for a place by name, place a point or draw a polygon or
+  rectangle on a map, type in latitude and longitude, or enter the geometry
+  as WKT or GeoJSON. The record detail shows the locations in a box with a
+  map.
+- **Molecular structure preview.** Files with 3D molecular structures can be
+  viewed directly in the record detail in the Mol* previewer.
+- **Community curation policy.** When you submit a record to a community, you
+  now confirm that you accept the community's curation policy.
+
+### Improvements
+
+- **Search.** All searches, including clicks on an author's name, now lead to
+  the same dataset search page. A **Search guide** link next to the search bar
+  explains the query syntax (also in Czech). Search results can be filtered by
+  **author** and by **subject**.
+- **Files.** Every record must contain at least one file; metadata-only
+  records are not supported. A record can hold up to 100 files with a total
+  size of up to 1 TB.
+- **DOI.** The DOI section of the deposit form is now preset so that the
+  repository registers a new DOI for the record on publication.
+- **Communities.** Community owners can curate records in their community.
+- **Community roles.** The *member* role was renamed to *reader*.
+
+[Full changelog 14.0.0rc1 → 14.2.6](https://github.com/NRP-CZ/datarepo/compare/deployment/14.0.0rc1...deployment/14.2.6)
+
+  </Accordion>
+</Accordions>
+
+## June 2026 (14.0.0rc1)
+
+- A new repository platform based on InvenioRDM 14
+- Existing records migrated with their identifiers
+- Depositing as an individual, without the General community
+- Publishing through a publication request, with DOIs registered at DataCite
+
+<Accordions type="single">
+  <Accordion title="Read the full release notes for 14.0.0rc1" id="release-notes-14-0-0rc1">
+
+### New platform
+
+The repository moved to a new version of the National Repository Platform,
+built on InvenioRDM 14 (previously InvenioRDM 12). Published records were
+migrated to the new platform and keep their identifiers, including their DOIs.
+
+### Depositing and communities
+
+- **No General community.** New records used to be created in the
+  **General community** by default, and drafts were visible only after
+  selecting the community. Now you deposit as an individual without choosing
+  a community. Your drafts and restricted records are visible only to you,
+  and you find all of them in **My dashboard**.
+- **Communities are optional.** A community is now meant for a team, project
+  or organisation that wants its own curators. Community roles are owner,
+  curator, submitter and member.
+
+### Publishing and DOIs
+
+- **Publication request.** A completed draft is published by selecting
+  **Submit publish request**.
+- **DOI.** On publication, the repository can register a DOI at DataCite. In
+  addition, a concept DOI identifies all versions of the record and always
+  resolves to the latest one. If your dataset already has a DOI, you can enter
+  it instead.
+- **Metadata.** Records are described according to the Czech Core Metadata
+  Model (CCMM 1.1). Affiliations, funders and person names can be selected from
+  controlled vocabularies.
+
+### Support
+
+The user support address changed to [datarepo@eosc.cz](mailto:datarepo@eosc.cz).
+
+  </Accordion>
+</Accordions>
+
+## Support
+
+Questions and problems go to [datarepo@eosc.cz](mailto:datarepo@eosc.cz).
+
+Urgent matters can be relayed to
+[NRP Service Desk](../end-user-support/end-user-support) (support@eosc.cz,
++420 234 680 222, available 24/7).
